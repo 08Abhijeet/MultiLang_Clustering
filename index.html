@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About the Company</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+
+    <div class="inner">
+   
+      <div class="logo">
+         <img src="Logomark.png" alt="">
+       <span class="logo-name"> Untitled UI</span>
+    </div>
+     
+      <nav class="nav" id="main-nav">
+        <a href="#">Home</a>
+        <a href="#">Products ▾</a>
+        <a href="#">Resources ▾</a>
+        <a href="#">Pricing</a>
+      </nav>
+      <div class="actions">
+        <button class="login">Log in</button>
+        <button class="signup">Sign up</button>
+        <button class="menu" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span class="hamburger">☰</span>
+        </button>
+      </div>
+    </div>
+    <!-- mobile dropdown -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#">Home</a>
+        <a href="#">Products ▾</a>
+        <a href="#">Resources ▾</a>
+        <a href="#">Pricing</a>
+        <div class="mobile-actions">
+          <button class="login">Log in</button>
+          <button class="signup">Sign up</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="about">
+      <div class="title">
+        <p class="small">About us</p>
+        <h1>About the company</h1>
+        <p class="subtitle">Learn more about the company and the team behind it.</p>
+      </div>
+      <div class="content">
+        <div class="image">
+          <img src="Image.png" alt="Office" />
+        </div>
+        <div class="text">
+          <p class="note">We’ve helped hundreds of companies</p>
+          <h2>We’re only just getting started on our journey</h2>
+          <p class="desc">Everything you need to build modern UI and great products. We’ve done all the heavy lifting so you don’t have to — the perfect starting point for any project.</p>
+          <div class="stats">
+            <div class="stat">
+              <div class="big">400+</div>
+              <div class="label">Projects completed</div>
+            </div>
+            <div class="stat">
+              <div class="big">600%</div>
+              <div class="label">Return on investment</div>
+            </div>
+            <div class="stat">
+              <div class="big">10k</div>
+              <div class="label">Global downloads</div>
+            </div>
+            <div class="stat">
+              <div class="big">200+</div>
+              <div class="label">5-star reviews</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const toggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    const openMenu = () => {
+      mobileMenu.classList.add("open");
+      toggle.setAttribute("aria-expanded", "true");
+      mobileMenu.setAttribute("aria-hidden", "false");
+    };
+    const closeMenu = () => {
+      mobileMenu.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      mobileMenu.setAttribute("aria-hidden", "true");
+    };
+
+    toggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (mobileMenu.classList.contains("open")) closeMenu();
+      else openMenu();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (
+        mobileMenu.classList.contains("open") &&
+        !mobileMenu.contains(e.target) &&
+        !toggle.contains(e.target)
+      ) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mobileMenu.classList.contains("open")) {
+        closeMenu();
+      }
+    });
+  </script>
+</body>
+</html>
